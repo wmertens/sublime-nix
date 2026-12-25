@@ -223,6 +223,43 @@
 # ^ punctuation.definition.entity.function.nix
 #  ^ punctuation.definition.function.nix
 
+  # an attribute set is no function when a string in it contains }: or }@
+  a = [ { b = "${c}:/*"; } { d = "e"; } ];
+#       ^ punctuation.definition.attrset.nix
+#         ^ entity.other.attribute-name.multipart.nix
+#              ^^ punctuation.section.embedded.begin.nix
+#                  ^^^ string.quoted.double.nix
+#                          ^ punctuation.definition.attrset.nix
+#                            ^ entity.other.attribute-name.multipart.nix
+#                                 ^ string.quoted.double.nix
+  a = { b = "${c}@d"; e = 1; };
+#     ^ punctuation.definition.attrset.nix
+#                     ^ entity.other.attribute-name.multipart.nix
+  a = { b = ''${c}: d''; e = 1; };
+#     ^ punctuation.definition.attrset.nix
+#                        ^ entity.other.attribute-name.multipart.nix
+  a = { inherit (b) c; "${d}:e" = 1; };
+#     ^ punctuation.definition.attrset.nix
+#                                 ^ constant.numeric.nix
+  a = { b ? "${c}:d" }: b;
+#     ^ punctuation.definition.entity.function.2.nix
+#       ^ variable.parameter.function.1.nix
+#                       ^ variable.parameter.name.nix
+  a = { /* b = "c" */ d }: e;
+#     ^ punctuation.definition.entity.function.2.nix
+#       ^^^^^^^^^^^^^ comment.block.nix
+#                     ^ variable.parameter.function.1.nix
+#                          ^ variable.parameter.name.nix
+  a = { /* b = "c" */ d ? { } }: e;
+#     ^ punctuation.definition.entity.function.2.nix
+#       ^^^^^^^^^^^^^ comment.block.nix
+#                     ^ variable.parameter.function.1.nix
+#                                ^ variable.parameter.name.nix
+  a = { /* b = "c" */ d' ? { } }: e;
+#     ^ punctuation.definition.entity.function.2.nix
+#                     ^^ variable.parameter.function.1.nix
+#                                 ^ variable.parameter.name.nix
+
   # keywords are not recognised inside identifiers (#12)
   a = rec';
 #     ^^^^ variable.parameter.name.nix

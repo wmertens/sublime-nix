@@ -263,7 +263,7 @@ repository:
   function-for-sure:
     patterns:
     # x: ... | {stuff}: ... | {a, b ? c, ... | arg @ {...
-    - begin: (?=(\b[a-zA-Z\_][a-zA-Z0-9\_\'\-]*\s*[:@]|\{[^}]*\}\s*[:@]|\{[^#}"'/=]*[,\?]))
+    - begin: (?=(\b[a-zA-Z\_][a-zA-Z0-9\_\'\-]*\s*[:@]|\{([^}"=/]|/\*.*?\*/)*\}\s*[:@]|\{([^#}"'/=]|(?<=\w)'+|/\*.*?\*/)*[,\?]))
       end: (?=([\])};,]|(?<![\w'-])(else|then)(?![\w'-])))
       patterns:
       - include: '#function-definition'
