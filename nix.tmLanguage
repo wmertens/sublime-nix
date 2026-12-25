@@ -959,7 +959,7 @@
 			<array>
 				<dict>
 					<key>begin</key>
-					<string>(?=(\b[a-zA-Z\_][a-zA-Z0-9\_\'\-]*\s*[:@]|\{[^}]*\}\s*[:@]|\{[^#}"'/=]*[,\?]))</string>
+					<string>(?=(\b[a-zA-Z\_][a-zA-Z0-9\_\'\-]*\s*[:@]|\{([^}"=/]|/\*.*?\*/)*\}\s*[:@]|\{([^#}"'/=]|(?&lt;=\w)'+|/\*.*?\*/)*[,\?]))</string>
 					<key>end</key>
 					<string>(?=([\])};,]|(?&lt;![\w'-])(else|then)(?![\w'-])))</string>
 					<key>patterns</key>
